@@ -1,0 +1,599 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Environment - Educational Project</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.8;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+        /* Navigation */
+        .navbar {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #2E7D32;
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: #333;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+
+        .nav-link:hover {
+            color: #2E7D32;
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            width: 0;
+            height: 2px;
+            bottom: -5px;
+            left: 0;
+            background: #2E7D32;
+            transition: width 0.3s ease;
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, #4CAF50 0%, #45a049 100%);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+        }
+
+        .hero h1 {
+            font-size: clamp(2.5rem, 5vw, 4rem);
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 600px;
+            margin: 0 auto 2rem;
+            opacity: 0.95;
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: rgba(255,255,255,0.2);
+            color: white;
+            padding: 1rem 2.5rem;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .cta-button:hover {
+            background: rgba(255,255,255,0.3);
+            transform: translateY(-2px);
+        }
+
+        /* Sections */
+        .section {
+            padding: 100px 0;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding-left: 2rem;
+            padding-right: 2rem;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            color: #2E7D32;
+            position: relative;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #4CAF50, #81C784);
+            border-radius: 2px;
+        }
+
+        /* Problems Section */
+        .problems-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .problem-card {
+            background: white;
+            padding: 2.5rem 2rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid #4CAF50;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .problem-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, #4CAF50, #81C784);
+        }
+
+        .problem-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(0,0,0,0.15);
+        }
+
+        .problem-icon {
+            font-size: 3rem;
+            color: #4CAF50;
+            margin-bottom: 1.5rem;
+        }
+
+        /* Causes Section */
+        .causes-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .cause-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .cause-icon {
+            font-size: 4rem;
+            color: #FF9800;
+            margin-bottom: 1rem;
+        }
+
+        /* Consequences Section */
+        .consequences-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .consequence-card {
+            background: linear-gradient(135deg, #FF5722, #FF8A65);
+            color: white;
+            padding: 2.5rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(255, 87, 34, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .consequence-card:hover {
+            transform: scale(1.05);
+        }
+
+        /* Solutions Section */
+        .solutions-list {
+            max-width: 800px;
+            margin: 3rem auto 0;
+        }
+
+        .solution-item {
+            display: flex;
+            align-items: center;
+            background: white;
+            margin-bottom: 1.5rem;
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s ease;
+        }
+
+        .solution-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(76, 175, 80, 0.2);
+        }
+
+        .solution-icon {
+            font-size: 2rem;
+            color: #4CAF50;
+            margin-right: 1.5rem;
+            width: 50px;
+        }
+
+        /* Chart */
+        .chart-container {
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.1);
+            margin: 3rem auto;
+            max-width: 800px;
+        }
+
+        .comparison-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 2rem;
+        }
+
+        .comparison-table th,
+        .comparison-table td {
+            padding: 1.5rem;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .comparison-table th {
+            background: linear-gradient(135deg, #4CAF50, #45a049);
+            color: white;
+            font-weight: 600;
+        }
+
+        .comparison-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        /* Conclusion */
+        .conclusion {
+            text-align: center;
+            background: linear-gradient(135deg, #2E7D32, #4CAF50);
+            color: white;
+            padding: 80px 0;
+        }
+
+        .conclusion h2 {
+            color: white;
+        }
+
+        /* Footer */
+        .footer {
+            background: #1B5E20;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .section {
+                padding: 60px 1.5rem;
+            }
+            
+            .hero {
+                padding: 100px 0 60px;
+            }
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .animate {
+            animation: fadeInUp 0.8s ease forwards;
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-leaf"></i> EcoProject
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#intro" class="nav-link">Introduction</a></li>
+                <li><a href="#problems" class="nav-link">Problems</a></li>
+                <li><a href="#causes" class="nav-link">Causes</a></li>
+                <li><a href="#consequences" class="nav-link">Threats</a></li>
+                <li><a href="#solutions" class="nav-link">Solutions</a></li>
+                <li><a href="#conclusion" class="nav-link">Conclusion</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="intro" class="hero">
+        <div class="section">
+            <h1>🌍 The Environment</h1>
+            <p>The environment is everything around us - air, water, soil, plants, and animals. It supports all life on Earth and is essential for our daily survival.</p>
+            <a href="#problems" class="cta-button">Explore the Issues</a>
+        </div>
+    </section>
+
+    <!-- Problems Section -->
+    <section id="problems" class="section">
+        <h2>Environmental Problems</h2>
+        <div class="problems-grid">
+            <div class="problem-card">
+                <div class="problem-icon">
+                    <i class="fas fa-smog"></i>
+                </div>
+                <h3>Air Pollution</h3>
+                <p>Smoke from factories and cars fills the air with harmful gases. In Beijing, smog often makes it hard to see buildings.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon">
+                    <i class="fas fa-tint-slash"></i>
+                </div>
+                <h3>Water Pollution</h3>
+                <p>Rivers and oceans are filled with plastic and chemicals. The Great Pacific Garbage Patch is three times larger than France.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <h3>Deforestation</h3>
+                <p>Trees are cut down for farms and cities. The Amazon has lost 17% of its forest since 1970.</p>
+            </div>
+            <div class="problem-card">
+                <div class="problem-icon">
+                    <i class="fas fa-temperature-high"></i>
+                </div>
+                <h3>Climate Change</h3>
+                <p>Earth is warming due to greenhouse gases. Arctic ice is melting, threatening polar bears.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Causes Section -->
+    <section id="causes" class="section" style="background: #f8f9fa;">
+        <h2>Causes of Environmental Problems</h2>
+        <div class="causes-grid">
+            <div class="cause-item">
+                <div class="cause-icon">
+                    <i class="fas fa-industry"></i>
+                </div>
+                <h4>Factories</h4>
+                <p>Releasing smoke and chemicals</p>
+            </div>
+            <div class="cause-item">
+                <div class="cause-icon">
+                    <i class="fas fa-car"></i>
+                </div>
+                <h4>Cars & Transport</h4>
+                <p>Burning fossil fuels</p>
+            </div>
+            <div class="cause-item">
+                <div class="cause-icon">
+                    <i class="fas fa-shopping-bag"></i>
+                </div>
+                <h4>Plastic Waste</h4>
+                <p>Single-use plastics</p>
+            </div>
+            <div class="cause-item">
+                <div class="cause-icon">
+                    <i class="fas fa-users"></i>
+                </div>
+                <h4>Overconsumption</h4>
+                <p>Buying too much</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Consequences Section -->
+    <section id="consequences" class="section">
+        <h2>Consequences & Threats</h2>
+        <div class="consequences-grid">
+            <div class="consequence-card">
+                <i class="fas fa-lungs" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <h3>Health Problems</h3>
+                <p>Polluted air causes asthma and cancer in millions of people.</p>
+            </div>
+            <div class="consequence-card">
+                <i class="fas fa-skull-crossbones" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <h3>Species Extinction</h3>
+                <p>1 million species are at risk of disappearing forever.</p>
+            </div>
+            <div class="consequence-card">
+                <i class="fas fa-bolt" style="font-size: 3rem; margin-bottom: 1rem;"></i>
+                <h3>Natural Disasters</h3>
+                <p>Stronger hurricanes and wildfires destroy homes and lives.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Solutions Section -->
+    <section id="solutions" class="section" style="background: #f8f9fa;">
+        <h2>Solutions to Protect Our Planet</h2>
+        <div class="solutions-list">
+            <div class="solution-item">
+                <div class="solution-icon">
+                    <i class="fas fa-recycle"></i>
+                </div>
+                <div>
+                    <h4>Recycle Waste</h4>
+                    <p>Sort paper, plastic, and glass to reuse materials.</p>
+                </div>
+            </div>
+            <div class="solution-item">
+                <div class="solution-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div>
+                    <h4>Save Energy</h4>
+                    <p>Turn off lights and use LED bulbs.</p>
+                </div>
+            </div>
+            <div class="solution-item">
+                <div class="solution-icon">
+                    <i class="fas fa-seedling"></i>
+                </div>
+                <div>
+                    <h4>Plant Trees</h4>
+                    <p>One tree absorbs 22kg of CO2 every year.</p>
+                </div>
+            </div>
+            <div class="solution-item">
+                <div class="solution-icon">
+                    <i class="fas fa-solar-panel"></i>
+                </div>
+                <div>
+                    <h4>Renewable Energy</h4>
+                    <p>Use solar and wind power instead of coal.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Chart -->
+        <div class="chart-container">
+            <h3 style="text-align: center; margin-bottom: 2rem; color: #2E7D32;">Causes vs Solutions</h3>
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Problem Causes</th>
+                        <th>Solutions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Factory emissions</td>
+                        <td>Clean filters + solar energy</td>
+                    </tr>
+                    <tr>
+                        <td>Car pollution</td>
+                        <td>Electric vehicles + bikes</td>
+                    </tr>
+                    <tr>
+                        <td>Plastic waste</td>
+                        <td>Reusable bags + recycling</td>
+                    </tr>
+                    <tr>
+                        <td>Deforestation</td>
+                        <td>Tree planting + protection laws</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Conclusion -->
+    <section id="conclusion" class="conclusion">
+        <div class="section">
+            <h2>Protect Our Future</h2>
+            <p class="animate" style="font-size: 1.2rem; max-width: 600px; margin: 0 auto 2rem;">
+                The environment gives us life. Pollution, climate change, and waste threaten our planet, 
+                but simple actions like recycling and saving energy can save it. Let's protect our Earth 
+                for future generations!
+            </p>
+            <a href="#intro" class="cta-button" style="background: rgba(255,255,255,0.2);">Start Making a Difference</a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p><i class="fas fa-heart" style="color: #FF5722;"></i> Made with love for our planet 🌍 | Educational Project 2024</p>
+    </footer>
+
+    <script>
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                target.scrollIntoView({
+                    behavior: 'smooth',
+                    block: 'start'
+                });
+            });
+        });
+
+        // Navbar background on scroll
+        window.addEventListener('scroll', () => {
+            const navbar = document.querySelector('.navbar');
+            if (window.scrollY > 50) {
+                navbar.style.background = 'rgba(255, 255, 255, 0.98)';
+            } else {
+                navbar.style.background = 'rgba(255, 255, 255, 0.95)';
+            }
+        });
+
+        // Animate elements on scroll
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('animate');
+                }
+            });
+        });
+
+        document.querySelectorAll('.problem-card, .consequence-card, .solution-item').forEach(el => {
+            observer.observe(el);
+        });
+    </script>
+</body>
+</html>
